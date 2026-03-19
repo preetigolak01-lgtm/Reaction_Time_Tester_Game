@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Reaction Time Tester</title>
+
+<style>
+body{
+    text-align:center;
+    font-family:Arial;
+    background:linear-gradient(135deg,#43cea2,#185a9d);
+    color:white;
+}
+
+#box{
+    width:200px;
+    height:200px;
+    background:red;
+    margin:50px auto;
+    cursor:pointer;
+    border-radius:20px;
+}
+
+button{
+    padding:10px 20px;
+    font-size:16px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>⚡ Reaction Time Tester</h1>
+<p>Click when the box turns GREEN!</p>
+
+<div id="box"></div>
+
+<button onclick="startGame()">Start Game</button>
+
+<h2 id="result"></h2>
+
+<script>
+
+const box = document.getElementById("box")
+const result = document.getElementById("result")
+
+let startTime
+let timeout
+
+function startGame(){
+
+result.innerText = "Wait for green..."
+
+box.style.background = "red"
+
+timeout = setTimeout(()=>{
+
+box.style.background = "green"
+startTime = new Date().getTime()
+
+},Math.random()*3000+2000)
+
+}
+
+box.addEventListener("click",()=>{
+
+if(box.style.background === "green"){
+
+let reaction = new Date().getTime() - startTime
+result.innerText = "Your Reaction Time: " + reaction + " ms"
+
+}else{
+
+result.innerText = "Too early! Wait for green."
+
+}
+
+})
+
+</script>
+
+</body>
+</html>
